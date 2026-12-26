@@ -1,0 +1,8 @@
+<form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    {% for field in form if field.type not in ('CSRFTokenField', 'SubmitField') %}
+        <p>{{ field.label }}<br>{{ field() }}
+        {% for error in field.errors %}<br><span class="error">{{ error }}</span>{% endfor %}</p>
+    {% endfor %}
+    {{ form.submit() }}
+</form>

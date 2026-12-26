@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flask CRUD</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+        input { padding: .45rem .6rem; margin: .25rem 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #ccc; padding: .5rem; text-align: left; }
+        .wrap { overflow-x: auto; }
+        .success { color: #17703a; }
+        .error { color: #b3261e; }
+        form.inline { display: inline; }
+    </style>
+</head>
+<body>
+    <h2>Flask MySQL CRUD</h2>
+    {% if session.user_id %}
+    <p>Signed in as <strong>{{ session.username }}</strong>
+    <form class="inline" method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="submit" value="Logout">
+    </form></p>
+    {% endif %}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="{{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</body>
+</html>
